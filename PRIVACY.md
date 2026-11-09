@@ -13,7 +13,7 @@
 | Log aplikasi | `%APPDATA%\BrainsResult\logs` di komputer Anda, tanpa password, alamat server atau nama pengguna | Tidak ke mana pun, kecuali Anda sendiri menyalinnya ke laporan masalah |
 
 **Koneksi internet yang dibuat aplikasi:**
-- **Pemeriksaan pembaruan** ke GitHub (halaman rilis BrainsResult): GitHub menerima alamat IP dan versi aplikasi, seperti saat Anda membuka situs web.
+- **Pemeriksaan pembaruan** ke GitHub (halaman rilis BrainsResult): GitHub menerima alamat IP dan versi aplikasi, seperti saat Anda membuka situs web. Versi Microsoft Store tidak memeriksa GitHub; pembaruannya datang dari Microsoft Store.
 - **Server yang Anda atur sendiri** (database, penyimpanan file).
 - **Server lisensi** BrainsResult — belum dipakai selama beta. Nantinya hanya menerima kode lisensi, ID instalasi / perangkat dan email pembeli.
 - **Laporan masalah** membuka halaman GitHub di browser Anda; isi laporan Anda yang menentukan.
@@ -35,7 +35,7 @@ Pertanyaan: halaman [Issues](https://github.com/steven89smbrain/brainsresult-rel
 | App log | `%APPDATA%\BrainsResult\logs` on your computer, without passwords, server addresses or user names | Nowhere, unless you copy it into a problem report |
 
 **Internet connections the app makes:**
-- **Update checks** to GitHub (the BrainsResult release page): GitHub receives your IP address and the app version, as when you visit a website.
+- **Update checks** to GitHub (the BrainsResult release page): GitHub receives your IP address and the app version, as when you visit a website. The Microsoft Store version does not check GitHub; it is updated by the Microsoft Store.
 - **Servers you set up yourself** (database, file storage).
 - **The BrainsResult license server** — not used during the beta. Later it only receives license codes, installation / device ids and the buyer's email.
 - **Report a problem** opens GitHub in your browser; what you write is up to you.
