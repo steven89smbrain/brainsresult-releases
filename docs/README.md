@@ -11,5 +11,6 @@ Panduan singkat untuk versi beta. Tampilan aplikasi masih dalam Bahasa Inggris; 
 | [5. Backup & pindah komputer](05-backup.md) | Backup manual & otomatis, restore, pindah ke komputer baru |
 | [6. Dipakai bersama di kantor](06-kantor.md) | Server database MySQL, pengguna & peran, sign-in, lisensi beta |
 | [7. Pertanyaan umum](07-faq.md) | SmartScreen, lupa password, data di mana, melaporkan masalah |
+| [8. Server sendiri di VPS](08-server.md) ([English](08-server.en.md)) | Memasang server BrainsResult dari aplikasi, mengundang orang, keamanan, perintah server |
 
 Ada yang kurang jelas? [Buat issue](https://github.com/steven89smbrain/brainsresult-releases/issues/new/choose).
