@@ -54,7 +54,7 @@ In the droplet's console, `sudo brainsresult-server <command>`:
 If you can't use the app: in the new server's console, run the line from the latest server release ([Releases](https://github.com/steven89smbrain/brainsresult-releases/releases), release *Server x.y.z*). The line checks the installer's fingerprint before running it, and the installer checks the package's signature:
 
 ```
-curl -fsSLo br.sh https://github.com/steven89smbrain/brainsresult-releases/releases/download/server-v0.9.0/install.sh && echo "<filled in at release>  br.sh" | sha256sum -c - && sudo bash br.sh
+curl -fsSLo br.sh https://github.com/steven89smbrain/brainsresult-releases/releases/download/server-v0.9.0/install.sh && echo "2de76c60b39fba3f154beb813941338573e859b7aa5f6f87dbc03bc31396184a  br.sh" | sha256sum -c - && sudo bash br.sh
 ```
 
 At the end, the installer prints a **setup code** (`brs1-…`). In BrainsResult: *Connect to a database server* → **With a code** → paste it. Backup key: `sudo brainsresult-server backup-key`, save it, then `sudo brainsresult-server backup-key --saved`.
