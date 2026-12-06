@@ -4,7 +4,7 @@ Aplikasi desktop untuk **tugas, catatan, file dan keuangan** dalam satu tempat �
 
 > **Versi beta (0.9.x).** Gratis untuk dicoba. Fitur dan edisi masih bisa berubah sebelum versi 1.0; data Anda tetap aman di komputer atau server Anda sendiri. Kami sangat berterima kasih atas laporan masalah dan saran.
 
-📖 **[Panduan pengguna](docs/README.md)**
+📖 **[Panduan pengguna](https://brainsresult.com/panduan/)** di brainsresult.com (sumbernya folder [docs/](docs/README.md) di repo ini)
 
 ## Unduh
 
@@ -45,11 +45,11 @@ Butuh lisensi beta untuk mencoba server kantor atau fitur tim? [Buat issue](../.
 
 | Keperluan | Tempat |
 |---|---|
-| Panduan | [docs/](docs/README.md) |
+| Panduan | [brainsresult.com/panduan](https://brainsresult.com/panduan/) |
 | Pertanyaan & diskusi | [Issues](../../issues) |
 | Laporan masalah (bug) | [Buat issue](../../issues/new/choose) — **jangan** cantumkan data pribadi, data keuangan, password atau kunci lisensi |
 | Celah keamanan | Lihat [SECURITY.md](SECURITY.md) — laporkan secara privat |
 
 ## Lisensi
 
-BrainsResult adalah perangkat lunak berbayar dengan edisi **Free**. Repo ini hanya berisi file rilis dan tempat laporan pengguna; kode sumbernya tidak publik. Syarat penggunaan: [EULA](EULA.md) · Privasi: [PRIVACY.md](PRIVACY.md) · Komponen open-source: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+BrainsResult adalah perangkat lunak berbayar dengan edisi **Free**. Repo ini hanya berisi file rilis dan tempat laporan pengguna; kode sumbernya tidak publik. Syarat penggunaan: [EULA](https://brainsresult.com/eula/) · Privasi: [Pernyataan Privasi](https://brainsresult.com/privasi/) (sumber teks dan riwayat versinya: [EULA.md](EULA.md), [PRIVACY.md](PRIVACY.md)) · Komponen open-source: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
