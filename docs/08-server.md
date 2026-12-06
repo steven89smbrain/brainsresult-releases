@@ -44,7 +44,7 @@ Lewat konsol droplet, `sudo brainsresult-server <perintah>`:
 | Perintah | Gunanya |
 |---|---|
 | `status` | Kesehatan server: layanan, disk, sertifikat, backup terakhir |
-| `allow <ip>` | Hanya alamat itu (mis. IP kantor) yang boleh tersambung; `allow --any` membuka lagi |
+| `allow <ip>` | Hanya alamat itu (mis. IP kantor) yang boleh tersambung; `allow --any` membuka lagi. Pakai hanya bila kantor punya **IP tetap**: dengan internet yang IP-nya berganti (kebanyakan internet rumah dan HP), biarkan terbuka. Server tetap aman tanpanya (koneksi terenkripsi, akun database per komputer, fail2ban) |
 | `backup` | Membuat backup sekarang |
 | `restore <file>` | Memulihkan backup (meminta kunci backup) |
 | `code` | Kode setup baru untuk administrator pertama (24 jam, sekali pakai) |
