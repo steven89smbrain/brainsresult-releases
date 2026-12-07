@@ -8,45 +8,49 @@ Electron also ships the licenses of Chromium and its components in `LICENSES.chr
 
 Geist, Geist Mono, IBM Plex Sans, IBM Plex Mono, Instrument Sans, JetBrains Mono and Newsreader are bundled under the **SIL Open Font License 1.1** (https://openfontlicense.org).
 
-## Packages (66)
+## Packages (73)
 
 | Package | Version | License |
 |---|---|---|
-| @aws-sdk/checksums | 3.1001.1 | Apache-2.0 |
-| @aws-sdk/client-s3 | 3.1146.0 | Apache-2.0 |
-| @aws-sdk/core | 3.978.1 | Apache-2.0 |
-| @aws-sdk/credential-provider-env | 3.972.72 | Apache-2.0 |
-| @aws-sdk/credential-provider-http | 3.972.74 | Apache-2.0 |
-| @aws-sdk/credential-provider-ini | 3.973.17 | Apache-2.0 |
-| @aws-sdk/credential-provider-login | 3.972.79 | Apache-2.0 |
-| @aws-sdk/credential-provider-node | 3.972.84 | Apache-2.0 |
-| @aws-sdk/credential-provider-process | 3.972.72 | Apache-2.0 |
-| @aws-sdk/credential-provider-sso | 3.973.16 | Apache-2.0 |
-| @aws-sdk/credential-provider-web-identity | 3.972.78 | Apache-2.0 |
-| @aws-sdk/middleware-sdk-s3 | 3.972.77 | Apache-2.0 |
-| @aws-sdk/nested-clients | 3.997.46 | Apache-2.0 |
-| @aws-sdk/signature-v4-multi-region | 3.996.47 | Apache-2.0 |
-| @aws-sdk/token-providers | 3.1138.0 | Apache-2.0 |
-| @aws-sdk/types | 3.974.6 | Apache-2.0 |
-| @aws-sdk/xml-builder | 3.972.41 | Apache-2.0 |
+| @aws-sdk/checksums | 3.1002.8 | Apache-2.0 |
+| @aws-sdk/client-s3 | 3.1185.0 | Apache-2.0 |
+| @aws-sdk/core | 3.981.3 | Apache-2.0 |
+| @aws-sdk/credential-provider-env | 3.972.87 | Apache-2.0 |
+| @aws-sdk/credential-provider-http | 3.972.90 | Apache-2.0 |
+| @aws-sdk/credential-provider-ini | 3.973.34 | Apache-2.0 |
+| @aws-sdk/credential-provider-login | 3.972.95 | Apache-2.0 |
+| @aws-sdk/credential-provider-node | 3.972.101 | Apache-2.0 |
+| @aws-sdk/credential-provider-process | 3.972.87 | Apache-2.0 |
+| @aws-sdk/credential-provider-sso | 3.973.31 | Apache-2.0 |
+| @aws-sdk/credential-provider-web-identity | 3.972.93 | Apache-2.0 |
+| @aws-sdk/middleware-sdk-s3 | 3.972.93 | Apache-2.0 |
+| @aws-sdk/nested-clients | 3.998.6 | Apache-2.0 |
+| @aws-sdk/signature-v4-multi-region | 3.996.53 | Apache-2.0 |
+| @aws-sdk/token-providers | 3.1185.0 | Apache-2.0 |
+| @aws-sdk/types | 3.975.2 | Apache-2.0 |
+| @aws-sdk/xml-builder | 3.972.44 | Apache-2.0 |
 | @aws/lambda-invoke-store | 0.3.0 | Apache-2.0 |
-| @lucide/vue | 1.52.0 | ISC |
-| @smithy/core | 3.35.1 | Apache-2.0 |
-| @smithy/credential-provider-imds | 4.5.2 | Apache-2.0 |
-| @smithy/fetch-http-handler | 5.8.0 | Apache-2.0 |
-| @smithy/node-http-handler | 4.12.1 | Apache-2.0 |
-| @smithy/signature-v4 | 5.7.4 | Apache-2.0 |
-| @smithy/types | 4.19.0 | Apache-2.0 |
-| @types/node | 26.6.3 | MIT |
+| @lucide/vue | 1.88.0 | ISC |
+| @smithy/core | 3.42.0 | Apache-2.0 |
+| @smithy/credential-provider-imds | 4.6.0 | Apache-2.0 |
+| @smithy/fetch-http-handler | 5.8.1 | Apache-2.0 |
+| @smithy/node-http-handler | 4.14.2 | Apache-2.0 |
+| @smithy/signature-v4 | 5.7.6 | Apache-2.0 |
+| @smithy/types | 4.21.0 | Apache-2.0 |
+| @types/node | 26.6.11 | MIT |
 | argparse | 2.0.1 | Python-2.0 |
+| asn1 | 0.2.6 | MIT |
 | aws-ssl-profiles | 1.1.2 | MIT |
+| bcrypt-pbkdf | 1.0.2 | BSD-3-Clause |
 | bowser | 2.14.1 | MIT |
 | buffer-crc32 | 1.0.0 | MIT |
+| buildcheck | 0.0.7 | MIT |
 | builder-util-runtime | 9.7.0 | MIT |
+| cpu-features | 0.0.10 | MIT |
 | debug | 4.4.3 | MIT |
-| dompurify | 3.4.16 | (MPL-2.0 OR Apache-2.0) |
-| electron | 44.5.1 | MIT |
-| electron-updater | 6.8.9 | MIT |
+| dompurify | 3.5.1 | (MPL-2.0 OR Apache-2.0) |
+| electron | 44.12.1 | MIT |
+| electron-updater | 6.8.11 | MIT |
 | fs-extra | 10.1.0 | MIT |
 | generate-function | 2.3.1 | MIT |
 | graceful-fs | 4.2.11 | ISC |
@@ -60,28 +64,31 @@ Geist, Geist Mono, IBM Plex Sans, IBM Plex Mono, Instrument Sans, JetBrains Mono
 | lodash.isequal | 4.5.0 | MIT |
 | long | 5.3.2 | Apache-2.0 |
 | lru.min | 1.1.5 | MIT |
-| marked | 18.1.0 | MIT |
+| marked | 18.4.0 | MIT |
 | ms | 2.1.3 | MIT |
 | mysql2 | 3.24.5 | MIT |
 | named-placeholders | 1.1.6 | MIT |
+| nan | 2.30.0 | MIT |
 | pend | 1.2.0 | MIT |
-| pinia | 4.0.3 | MIT |
+| pinia | 4.1.0 | MIT |
 | safer-buffer | 2.1.2 | MIT |
 | sax | 1.6.1 | BlueOak-1.0.0 |
 | semver | 7.7.4 | ISC |
 | sql-escaper | 1.5.2 | MIT |
+| ssh2 | 1.17.0 | MIT |
 | supports-color | 7.2.0 | MIT |
 | tiny-typed-emitter | 2.1.0 | MIT |
 | tslib | 2.8.1 | 0BSD |
+| tweetnacl | 0.14.5 | Unlicense |
 | undici-types | 8.9.0 | MIT |
 | universalify | 2.0.1 | MIT |
-| vue | 3.5.43 | MIT |
+| vue | 3.5.47 | MIT |
 | yauzl | 3.4.0 | MIT |
 | yazl | 3.3.1 | MIT |
 
 ## License texts
 
-### @aws-sdk/checksums 3.1001.1 — Apache-2.0
+### @aws-sdk/checksums 3.1002.8 — Apache-2.0
 
 ```
 Apache License
@@ -287,7 +294,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/client-s3 3.1146.0 — Apache-2.0
+### @aws-sdk/client-s3 3.1185.0 — Apache-2.0
 
 ```
 Apache License
@@ -493,7 +500,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/core 3.978.1 — Apache-2.0
+### @aws-sdk/core 3.981.3 — Apache-2.0
 
 ```
 Apache License
@@ -699,7 +706,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/credential-provider-env 3.972.72 — Apache-2.0
+### @aws-sdk/credential-provider-env 3.972.87 — Apache-2.0
 
 ```
 Apache License
@@ -905,11 +912,11 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/credential-provider-http 3.972.74 — Apache-2.0
+### @aws-sdk/credential-provider-http 3.972.90 — Apache-2.0
 
 _License text not included in the package; see its homepage._
 
-### @aws-sdk/credential-provider-ini 3.973.17 — Apache-2.0
+### @aws-sdk/credential-provider-ini 3.973.34 — Apache-2.0
 
 ```
 Apache License
@@ -1115,11 +1122,11 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/credential-provider-login 3.972.79 — Apache-2.0
+### @aws-sdk/credential-provider-login 3.972.95 — Apache-2.0
 
 _License text not included in the package; see its homepage._
 
-### @aws-sdk/credential-provider-node 3.972.84 — Apache-2.0
+### @aws-sdk/credential-provider-node 3.972.101 — Apache-2.0
 
 ```
 Apache License
@@ -1325,7 +1332,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/credential-provider-process 3.972.72 — Apache-2.0
+### @aws-sdk/credential-provider-process 3.972.87 — Apache-2.0
 
 ```
 Apache License
@@ -1531,7 +1538,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/credential-provider-sso 3.973.16 — Apache-2.0
+### @aws-sdk/credential-provider-sso 3.973.31 — Apache-2.0
 
 ```
 Apache License
@@ -1737,7 +1744,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/credential-provider-web-identity 3.972.78 — Apache-2.0
+### @aws-sdk/credential-provider-web-identity 3.972.93 — Apache-2.0
 
 ```
 Apache License
@@ -1943,7 +1950,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/middleware-sdk-s3 3.972.77 — Apache-2.0
+### @aws-sdk/middleware-sdk-s3 3.972.93 — Apache-2.0
 
 ```
 Apache License
@@ -2149,11 +2156,11 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/nested-clients 3.997.46 — Apache-2.0
+### @aws-sdk/nested-clients 3.998.6 — Apache-2.0
 
 _License text not included in the package; see its homepage._
 
-### @aws-sdk/signature-v4-multi-region 3.996.47 — Apache-2.0
+### @aws-sdk/signature-v4-multi-region 3.996.53 — Apache-2.0
 
 ```
 Apache License
@@ -2359,7 +2366,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/token-providers 3.1138.0 — Apache-2.0
+### @aws-sdk/token-providers 3.1185.0 — Apache-2.0
 
 ```
 Apache License
@@ -2565,7 +2572,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/types 3.974.6 — Apache-2.0
+### @aws-sdk/types 3.975.2 — Apache-2.0
 
 ```
 Apache License
@@ -2771,7 +2778,7 @@ Apache License
    limitations under the License.
 ```
 
-### @aws-sdk/xml-builder 3.972.41 — Apache-2.0
+### @aws-sdk/xml-builder 3.972.44 — Apache-2.0
 
 ```
 Apache License
@@ -3156,7 +3163,7 @@ Apache License
       of your accepting any such warranty or additional liability.
 ```
 
-### @lucide/vue 1.52.0 — ISC
+### @lucide/vue 1.88.0 — ISC
 
 ```
 ISC License
@@ -3204,7 +3211,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### @smithy/core 3.35.1 — Apache-2.0
+### @smithy/core 3.42.0 — Apache-2.0
 
 ```
 Apache License
@@ -3410,7 +3417,7 @@ Apache License
    limitations under the License.
 ```
 
-### @smithy/credential-provider-imds 4.5.2 — Apache-2.0
+### @smithy/credential-provider-imds 4.6.0 — Apache-2.0
 
 ```
 Apache License
@@ -3616,7 +3623,7 @@ Apache License
    limitations under the License.
 ```
 
-### @smithy/fetch-http-handler 5.8.0 — Apache-2.0
+### @smithy/fetch-http-handler 5.8.1 — Apache-2.0
 
 ```
 Apache License
@@ -3822,7 +3829,7 @@ Apache License
    limitations under the License.
 ```
 
-### @smithy/node-http-handler 4.12.1 — Apache-2.0
+### @smithy/node-http-handler 4.14.2 — Apache-2.0
 
 ```
 Apache License
@@ -4028,7 +4035,7 @@ Apache License
    limitations under the License.
 ```
 
-### @smithy/signature-v4 5.7.4 — Apache-2.0
+### @smithy/signature-v4 5.7.6 — Apache-2.0
 
 ```
 Apache License
@@ -4234,7 +4241,7 @@ Apache License
    limitations under the License.
 ```
 
-### @smithy/types 4.19.0 — Apache-2.0
+### @smithy/types 4.21.0 — Apache-2.0
 
 ```
 Apache License
@@ -4440,7 +4447,7 @@ Apache License
    limitations under the License.
 ```
 
-### @types/node 26.6.3 — MIT
+### @types/node 26.6.11 — MIT
 
 ```
 MIT License
@@ -4725,6 +4732,30 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+### asn1 0.2.6 — MIT
+
+```
+Copyright (c) 2011 Mark Cavage, All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE
+```
+
 ### aws-ssl-profiles 1.1.2 — MIT
 
 ```
@@ -4747,6 +4778,77 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+```
+
+### bcrypt-pbkdf 1.0.2 — BSD-3-Clause
+
+```
+The Blowfish portions are under the following license:
+
+Blowfish block cipher for OpenBSD
+Copyright 1997 Niels Provos <provos@physnet.uni-hamburg.de>
+All rights reserved.
+
+Implementation advice by David Mazieres <dm@lcs.mit.edu>.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. The name of the author may not be used to endorse or promote products
+   derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+
+The bcrypt_pbkdf portions are under the following license:
+
+Copyright (c) 2013 Ted Unangst <tedu@openbsd.org>
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+Performance improvements (Javascript-specific):
+
+Copyright 2016, Joyent Inc
+Author: Alex Wilson <alex.wilson@joyent.com>
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
 ### bowser 2.14.1 — MIT
@@ -4817,6 +4919,30 @@ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TOR
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
+### buildcheck 0.0.7 — MIT
+
+```
+Copyright Brian White. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+```
+
 ### builder-util-runtime 9.7.0 — MIT
 
 ```
@@ -4843,6 +4969,30 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### cpu-features 0.0.10 — MIT
+
+```
+Copyright Brian White. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+```
+
 ### debug 4.4.3 — MIT
 
 ```
@@ -4867,7 +5017,7 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### dompurify 3.4.16 — (MPL-2.0 OR Apache-2.0)
+### dompurify 3.5.1 — (MPL-2.0 OR Apache-2.0)
 
 ```
 Apache License
@@ -5073,7 +5223,7 @@ Apache License
    limitations under the License.
 ```
 
-### electron 44.5.1 — MIT
+### electron 44.12.1 — MIT
 
 ```
 Copyright (c) Electron contributors
@@ -5099,7 +5249,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### electron-updater 6.8.9 — MIT
+### electron-updater 6.8.11 — MIT
 
 ```
 The MIT License (MIT)
@@ -5642,7 +5792,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### marked 18.1.0 — MIT
+### marked 18.4.0 — MIT
 
 ```
 # License information
@@ -5767,6 +5917,20 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### nan 2.30.0 — MIT
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2018 [NAN contributors](<https://github.com/nodejs/nan#wg-members--collaborators>)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ### pend 1.2.0 — MIT
 
 ```
@@ -5795,7 +5959,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### pinia 4.0.3 — MIT
+### pinia 4.1.0 — MIT
 
 ```
 The MIT License (MIT)
@@ -5953,6 +6117,30 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### ssh2 1.17.0 — MIT
+
+```
+Copyright Brian White. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to
+deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+IN THE SOFTWARE.
+```
+
 ### supports-color 7.2.0 — MIT
 
 ```
@@ -6010,6 +6198,35 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
+### tweetnacl 0.14.5 — Unlicense
+
+```
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>
+```
+
 ### undici-types 8.9.0 — MIT
 
 ```
@@ -6061,7 +6278,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### vue 3.5.43 — MIT
+### vue 3.5.47 — MIT
 
 ```
 The MIT License (MIT)
