@@ -90,7 +90,7 @@ check: <8 hex>
 
 **Handling the file.** The app reads a key file only in its main process, from a file the person picks in a Windows dialog; the window gets a short-lived token, the file's `id` and its name, never the key. While the vault is open the key file's secret stays in memory next to the private key (wiped on lock), so asking for the master password again and saving a copy work. Optionally the app remembers *where* the file is on this computer (the path, never the contents). A new key file is written, read back and checked before the vault starts needing it.
 
-**Key strength.** A person can choose N = 2^17 (Standard), 2^18, 2^19 or 2^20 (1 GiB of memory). Changing it re-seals the private key with a new salt.
+**Key strength.** A person can choose N = 2^17 (Standard), 2^18, 2^19 or 2^20 (1 GiB of memory). Changing it re-seals the private key with a new salt, right away, after the master password (and the open key file) is checked; changing the master password or key file keeps the chosen strength. The app measures the chosen level once on the computer and warns above 8 seconds.
 
 **Collection settings** (e.g. "check fingerprints before sharing"): sealed with `HKDF(collectionKey, "BRV1 settings")`, AAD `BRV1|settings|<collection uid>|<key version>`, so only members can read or change them; settings that can't be opened count as the strictest.
 
@@ -114,7 +114,8 @@ An administrator could replace a colleague's public key in the database before s
 ## 8. Memory, locking and the clipboard
 
 - One vault is open at a time. Keys are kept in `Buffer`s and overwritten with zeros when the vault locks. JavaScript strings (decrypted JSON during one call) can't be wiped reliably; this is a known limit.
-- The vault locks on: the *Lock* button or Ctrl Shift L; idle (10 minutes by default, 1–60); Windows lock screen; sleep; one minute after the window is hidden to the tray; switching workspace or person; sign-out; quitting.
+- The vault locks on: the *Lock* button or Ctrl Shift L; idle (10 minutes by default, 1–60); Windows lock screen; sleep; one minute after the window is hidden to the tray; switching workspace or person; sign-out; quitting. Optional (off by default): when the window is minimized, after 1 or 5 minutes in another window, and when a copied secret is cleared from the clipboard.
+- **Per-item flags** *ask for the master password* and *don't allow copying* are stored inside the item's encrypted content, so someone without the collection key can't remove them. With the first, showing a secret, copying it, saving a file of the item, showing an earlier version (the stricter of the item and that version) and an encrypted export containing it each need the master password again, every time; it is checked like unlocking and counts toward the same failure limit. With the second, or the per-computer *never copy* setting, the main process refuses to copy. Both are enforced by the app: they protect against someone using an unlocked computer, not against malware running as the same user or a member editing the item (anyone who can edit an item can change its flags).
 - **Quick unlock** (off by default): the private key is kept with Windows DPAPI (`safeStorage`) for 1, 8 or 24 hours and at most 5 uses. It protects against other Windows users and stolen files, not against malware running as the same user.
 - Copying happens in the main process. The clipboard is cleared after 30 seconds (configurable) only if it still holds the same text, and when the vault locks or the app quits.
 - Wrong master passwords, recovery codes, export confirmations and carried-key claims share one counter: 5 failures, then 30 seconds.
@@ -141,5 +142,6 @@ An internal review (December 2026) found and fixed two high-severity issues befo
 
 | Date | App version | Change |
 |---|---|---|
+| 2026-12-09 | next | Per-item *ask again* / *no copy* flags, key strength in the app, faster locking (sections 5a, 8; step 36.4) |
 | 2026-12-09 | next | Key files, key strength and sealed collection settings added to the core (section 5a, plan 35 step 36.2) |
 | 2026-12-08 | 0.9.5 | First public version (Vault Beta) |
