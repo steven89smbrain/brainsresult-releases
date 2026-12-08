@@ -1,4 +1,4 @@
-// Published for review from BrainsResult 0.9.5 (app commit 17a2b0e).
+// Published for review from BrainsResult 0.9.5 (app commit cf8985a).
 // Source of truth: src/main/services/vault/ in the (private) app repository. Do not edit here.
 // Cryptographic core of the secret vault (plan 33, step 34.2; design in
 // BrainsResult-Project/Planning/33a-Rancangan-Teknis-Brankas.md, section 4).
@@ -17,6 +17,12 @@
 // every envelope carries associated data naming what it belongs to, so a
 // ciphertext moved to another item, collection, user or key version fails to
 // open instead of showing the wrong secret.
+//
+// A person may add a key file (plan 35, step 36.2; design 35a section 2): 32
+// random bytes in a small text file. Its secret joins the master key before
+// the wrap key is derived, and the factor is named in the key settings, in the
+// HKDF info and in the private key's associated data, so removing it from the
+// database gives a wrong key instead of skipping it (fails closed).
 import { createCipheriv, createDecipheriv, createHash, createHmac, createPrivateKey, createPublicKey, diffieHellman, generateKeyPairSync, hkdfSync, randomBytes, scrypt, timingSafeEqual, type CipherGCM, type DecipherGCM, type KeyObject } from 'node:crypto'
 import { open as openFile, rm } from 'node:fs/promises'
 
@@ -77,7 +83,8 @@ export type ItemRef = CollectionRef & { itemUid: string; version?: number }
 const aad = (...parts: string[]): string => ['BRV1', ...parts].join('|')
 
 export const aadFor = {
-  privateKey: (o: KeyOwner) => aad('private', plain(o.installationId), count(o.userId, 0)),
+  /** With a key file: `…|keyfile` (36.2); without, exactly as in 0.9.5. */
+  privateKey: (o: KeyOwner, factors: readonly VaultFactor[] = []) => aad('private', plain(o.installationId), count(o.userId, 0), ...factorKinds(factors)),
   recovery: (o: KeyOwner) => aad('recovery', plain(o.installationId), count(o.userId, 0)),
   wrap: (c: CollectionRef, userId: number) => aad('wrap', uid(c.collectionUid), count(c.keyVersion, 1), count(userId, 0)),
   name: (c: CollectionRef) => aad('name', uid(c.collectionUid), count(c.keyVersion, 1)),
@@ -91,7 +98,9 @@ export const aadFor = {
   /** A file's key and name (34.9a). */
   fileMeta: (i: ItemRef, fileUid: string) => aad('file', uid(i.collectionUid), uid(i.itemUid), uid(fileUid), count(i.keyVersion, 1)),
   /** One chunk of a file's content. */
-  fileChunk: (fileUid: string, index: number, last: boolean) => aad('chunk', uid(fileUid), count(index, 0), last ? 'last' : 'more')
+  fileChunk: (fileUid: string, index: number, last: boolean) => aad('chunk', uid(fileUid), count(index, 0), last ? 'last' : 'more'),
+  /** A collection's own settings, e.g. "fingerprint check required" (36.5). */
+  settings: (c: CollectionRef) => aad('settings', uid(c.collectionUid), count(c.keyVersion, 1))
 }
 
 // ----- Envelope ----------------------------------------------------------
@@ -159,24 +168,64 @@ export function unpad(padded: Buffer): Buffer {
 
 // ----- Master password ---------------------------------------------------
 
-/** How a master key was derived; stored as JSON in `vault_keys.kdf`. */
-export type KdfParams = { alg: 'scrypt'; log2n: number; r: number; p: number; salt: string }
+/** Something besides the master password that unlocking needs (35a section 2). Only key files exist. */
+export type VaultFactor = { kind: 'keyfile'; id: string }
+
+/**
+ * How a master key was derived; stored as JSON in `vault_keys.kdf`. `factors`
+ * is absent when the master password alone unlocks (every vault before 36.2).
+ */
+export type KdfParams = { alg: 'scrypt'; log2n: number; r: number; p: number; salt: string; factors?: VaultFactor[] }
 
 /** Cost for new vaults: N = 2^17, r = 8, p = 1 (about 0.5 s and 128 MiB, 33a section 4.1). */
 export const KDF_DEFAULT = { log2n: 17, r: 8, p: 1 } as const
 
-export const newKdfParams = (): KdfParams => ({ alg: 'scrypt', ...KDF_DEFAULT, salt: toB64(randomBytes(16)) })
+/** Key strengths a person can choose (35a section 3): Standard, Strong, Very strong, Maximum. Never below Standard. */
+export const KDF_STRENGTHS = [17, 18, 19, 20] as const
+export type KdfStrength = (typeof KDF_STRENGTHS)[number]
 
-/** Refuses parameters outside a sane range, so a tampered `kdf` can't hang or weaken unlocking. */
+const KEY_FILE_ID = /^[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{4}){5}$/
+const BAD_SETTINGS = 'Unsupported vault key settings.'
+
+function checkFactors(value: unknown): VaultFactor[] {
+  if (value === undefined) return []
+  if (!Array.isArray(value) || value.length > 1) throw new VaultCryptoError('format', BAD_SETTINGS)
+  return value.map((f: Partial<VaultFactor> | null) => {
+    // An unknown factor is refused, never skipped: skipping it would unlock with less than was set up.
+    if (!f || f.kind !== 'keyfile') throw new VaultCryptoError('format', 'This vault needs a newer version of BrainsResult.')
+    if (typeof f.id !== 'string' || !KEY_FILE_ID.test(f.id)) throw new VaultCryptoError('format', BAD_SETTINGS)
+    return { kind: 'keyfile', id: f.id }
+  })
+}
+
+function factorKinds(factors: readonly VaultFactor[]): string[] {
+  return checkFactors(factors).map((f) => f.kind)
+}
+
+/** Key settings for a new seal: a fresh salt, a strength from `KDF_STRENGTHS` and the factors in use. */
+export function newKdfParams(log2n: number = KDF_DEFAULT.log2n, factors: readonly VaultFactor[] = []): KdfParams {
+  if (!(KDF_STRENGTHS as readonly number[]).includes(log2n)) throw new VaultCryptoError('format', BAD_SETTINGS)
+  const list = checkFactors([...factors])
+  return { alg: 'scrypt', ...KDF_DEFAULT, log2n, salt: toB64(randomBytes(16)), ...(list.length ? { factors: list } : {}) }
+}
+
+/**
+ * Refuses parameters outside a sane range, so a tampered `kdf` can't hang or
+ * weaken unlocking. Reads N from 2^15 (older settings) to 2^20.
+ */
 export function checkKdfParams(value: unknown): KdfParams {
   const v = value as Partial<KdfParams> | null
   const ok =
     !!v && v.alg === 'scrypt' && Number.isInteger(v.log2n) && v.log2n! >= 15 && v.log2n! <= 20 && v.r === 8 && v.p === 1 && typeof v.salt === 'string'
-  if (!ok) throw new VaultCryptoError('format', 'Unsupported vault key settings.')
+  if (!ok) throw new VaultCryptoError('format', BAD_SETTINGS)
   const salt = fromB64(v.salt!)
-  if (salt.length !== 16) throw new VaultCryptoError('format', 'Unsupported vault key settings.')
-  return { alg: 'scrypt', log2n: v.log2n!, r: 8, p: 1, salt: v.salt! }
+  if (salt.length !== 16) throw new VaultCryptoError('format', BAD_SETTINGS)
+  const factors = checkFactors(v.factors)
+  return { alg: 'scrypt', log2n: v.log2n!, r: 8, p: 1, salt: v.salt!, ...(factors.length ? { factors } : {}) }
 }
+
+/** The factors key settings ask for (none for a master-password-only vault). */
+export const factorsOf = (params: KdfParams): VaultFactor[] => checkFactors(params.factors)
 
 /** The master key from the master password (Unicode NFC). Runs scrypt off the main thread's loop. */
 export function deriveMasterKey(password: string, params: KdfParams): Promise<Buffer> {
@@ -191,14 +240,47 @@ function hkdf(ikm: Buffer, info: string, salt: Buffer = Buffer.alloc(0)): Buffer
   return Buffer.from(hkdfSync('sha256', ikm, salt, Buffer.from(info, 'utf8'), KEY))
 }
 
-/** Keys with one purpose each, derived from the master key. */
-export function masterSubkeys(masterKey: Buffer): { wrapKey: Buffer; localKey: Buffer } {
+/**
+ * Keys with one purpose each, derived from the master key. With a key file
+ * (its 32-byte secret), the wrap key needs both: HKDF over master key ‖ a key
+ * from the file, under an info naming the factor (35a section 2.2).
+ */
+export function masterSubkeys(masterKey: Buffer, keyFile?: Buffer | null): { wrapKey: Buffer; localKey: Buffer } {
   checkKey(masterKey)
-  return { wrapKey: hkdf(masterKey, 'BRV1 wrap key'), localKey: hkdf(masterKey, 'BRV1 local key') }
+  const localKey = hkdf(masterKey, 'BRV1 local key')
+  if (!keyFile) return { wrapKey: hkdf(masterKey, 'BRV1 wrap key'), localKey }
+  checkKey(keyFile)
+  const factor = hkdf(keyFile, 'BRV1 keyfile secret')
+  const ikm = Buffer.concat([masterKey, factor])
+  try {
+    return { wrapKey: hkdf(ikm, 'BRV1 wrap key|keyfile'), localKey }
+  } finally {
+    wipe(factor, ikm)
+  }
+}
+
+/**
+ * The wrap key for these key settings: the master password and, when they list
+ * one, the key file (its secret, from `parseKeyFile`). A missing or different
+ * key file is refused before scrypt runs, so it never counts as a wrong try. A
+ * key file the settings don't ask for is ignored.
+ */
+export async function deriveWrapKey(password: string, params: KdfParams, keyFile: Buffer | null): Promise<Buffer> {
+  const p = checkKdfParams(params)
+  const wanted = factorsOf(p).find((f) => f.kind === 'keyfile')
+  if (wanted) {
+    if (!keyFile) throw new KeyFileError('needed')
+    if (keyFileId(keyFile) !== wanted.id) throw new KeyFileError('wrong')
+  }
+  const master = await deriveMasterKey(password, p)
+  const { wrapKey, localKey } = masterSubkeys(master, wanted ? keyFile : null)
+  wipe(master, localKey)
+  return wrapKey
 }
 
 /** The key of a .brvault export, from that file's own password (step 34.8). */
 export async function deriveExportKey(password: string, params: KdfParams): Promise<Buffer> {
+  if (factorsOf(checkKdfParams(params)).length) throw new VaultCryptoError('format', BAD_SETTINGS)
   const master = await deriveMasterKey(password, params)
   try {
     return hkdf(master, 'BRV1 export key')
@@ -245,12 +327,13 @@ export function publicKeyOf(privateKey: Buffer): string {
   return toB64(createPublicKey(privateKeyObject(privateKey)).export({ type: 'spki', format: 'der' }))
 }
 
-/** `private_enc`: the private key sealed with `wrapKey`. */
-export const sealPrivateKey = (privateKey: Buffer, wrapKey: Buffer, owner: KeyOwner): string => toB64(seal(wrapKey, privateKey, aadFor.privateKey(owner)))
+/** `private_enc`: the private key sealed with `wrapKey`; `factors` from the key settings it was derived with. */
+export const sealPrivateKey = (privateKey: Buffer, wrapKey: Buffer, owner: KeyOwner, factors: readonly VaultFactor[] = []): string =>
+  toB64(seal(wrapKey, privateKey, aadFor.privateKey(owner, factors)))
 
-/** Opens `private_enc`; a wrong master password ends here as `VaultCryptoError('auth')`. */
-export function openPrivateKey(sealed: string, wrapKey: Buffer, owner: KeyOwner): Buffer {
-  const key = open(wrapKey, fromB64(sealed), aadFor.privateKey(owner))
+/** Opens `private_enc`; a wrong master password (or key file) ends here as `VaultCryptoError('auth')`. */
+export function openPrivateKey(sealed: string, wrapKey: Buffer, owner: KeyOwner, factors: readonly VaultFactor[] = []): Buffer {
+  const key = open(wrapKey, fromB64(sealed), aadFor.privateKey(owner, factors))
   privateKeyObject(key)
   return key
 }
@@ -366,6 +449,88 @@ export function openWithRecovery(sealed: string, code: Buffer, owner: KeyOwner):
   } finally {
     wipe(key)
   }
+}
+
+// ----- Key file (plan 35, step 36.2; 35a section 2.1) ----------------------
+//
+//   BrainsResult vault key file
+//   version: 1
+//   id: XXXX-XXXX-XXXX-XXXX-XXXX-XXXX     HKDF(secret, "BRV1 keyfile id"), 15 bytes, Crockford base32
+//   key: <32 random bytes, base64>
+//   check: <8 hex>                         SHA-256("BRV1 keyfile check" ‖ secret), first 4 bytes
+
+const KEY_FILE_TITLE = 'BrainsResult vault key file'
+const KEY_FILE_VERSION = '1'
+/** Larger files are refused unread. */
+export const KEY_FILE_MAX_BYTES = 1024
+
+/** Why a key file was refused. The message never contains key material. */
+export class KeyFileError extends Error {
+  constructor(readonly reason: 'not-key-file' | 'newer' | 'damaged' | 'needed' | 'wrong') {
+    super(
+      {
+        'not-key-file': "This isn't a BrainsResult vault key file.",
+        newer: 'This key file was made by a newer version of BrainsResult.',
+        damaged: 'This key file is damaged or was changed.',
+        needed: 'This vault needs its key file.',
+        wrong: "This isn't the key file for this vault."
+      }[reason]
+    )
+    this.name = 'KeyFileError'
+  }
+}
+
+const keyFileCheck = (secret: Buffer): string => createHash('sha256').update('BRV1 keyfile check').update(secret).digest().subarray(0, 4).toString('hex')
+
+/** The public id of a key file's secret: shown to people and kept in the key settings to recognize the file. */
+export function keyFileId(secret: Buffer): string {
+  checkKey(secret)
+  const id = hkdf(secret, 'BRV1 keyfile id').subarray(0, 15)
+  return base32(id).match(/.{4}/g)!.join('-')
+}
+
+/** The text of a key file. */
+export function formatKeyFile(secret: Buffer): string {
+  checkKey(secret)
+  return [KEY_FILE_TITLE, `version: ${KEY_FILE_VERSION}`, `id: ${keyFileId(secret)}`, `key: ${toB64(secret)}`, `check: ${keyFileCheck(secret)}`, ''].join('\n')
+}
+
+/** A new key file: its secret (wipe it), its id and the text to save. */
+export function newKeyFile(): { secret: Buffer; id: string; text: string } {
+  const secret = randomBytes(KEY)
+  return { secret, id: keyFileId(secret), text: formatKeyFile(secret) }
+}
+
+/**
+ * Reads a key file. Strict: only files this module made are accepted (35a
+ * section 2.1), though Windows line ends, trailing spaces and a BOM are forgiven.
+ */
+export function parseKeyFile(content: Buffer | string): { secret: Buffer; id: string } {
+  const size = typeof content === 'string' ? Buffer.byteLength(content, 'utf8') : content.length
+  if (size > KEY_FILE_MAX_BYTES) throw new KeyFileError('not-key-file')
+  const text = (typeof content === 'string' ? content : content.toString('utf8')).replace(/^\uFEFF/, '')
+  const lines = text.split(/\r?\n/).map((l) => l.trimEnd())
+  while (lines.length && lines[lines.length - 1] === '') lines.pop()
+  if (lines[0] !== KEY_FILE_TITLE) throw new KeyFileError('not-key-file')
+  const field = (line: string | undefined, name: string): string | null => (line?.startsWith(`${name}: `) ? line.slice(name.length + 2).trim() : null)
+  const version = field(lines[1], 'version')
+  if (version === null) throw new KeyFileError('damaged')
+  if (version !== KEY_FILE_VERSION) throw new KeyFileError(/^\d+$/.test(version) && Number(version) > 1 ? 'newer' : 'damaged')
+  const id = field(lines[2], 'id')
+  const key = field(lines[3], 'key')
+  const check = field(lines[4], 'check')
+  if (lines.length !== 5 || id === null || key === null || check === null) throw new KeyFileError('damaged')
+  let secret: Buffer
+  try {
+    secret = fromB64(key)
+  } catch {
+    throw new KeyFileError('damaged')
+  }
+  if (secret.length !== KEY || check.toLowerCase() !== keyFileCheck(secret) || id.toUpperCase() !== keyFileId(secret)) {
+    wipe(secret)
+    throw new KeyFileError('damaged')
+  }
+  return { secret, id: keyFileId(secret) }
 }
 
 // ----- Collection keys ---------------------------------------------------
@@ -548,6 +713,34 @@ export function decryptName(collectionKey: Buffer, ref: CollectionRef, sealed: s
   const key = nameKey(collectionKey)
   try {
     return unpad(open(key, fromB64(sealed), aadFor.name(ref))).toString('utf8')
+  } finally {
+    wipe(key)
+  }
+}
+
+/** The key for a collection's own settings (36.5). */
+export const settingsKey = (collectionKey: Buffer): Buffer => hkdf(collectionKey, 'BRV1 settings')
+
+/** Encrypts a collection's settings (any JSON value), so only its members can read or change them. */
+export function encryptCollectionSettings(collectionKey: Buffer, ref: CollectionRef, settings: unknown): string {
+  const key = settingsKey(collectionKey)
+  try {
+    return toB64(seal(key, pad(Buffer.from(JSON.stringify(settings), 'utf8')), aadFor.settings(ref)))
+  } finally {
+    wipe(key)
+  }
+}
+
+/** Opens a collection's settings. Throws `VaultCryptoError` when they belong elsewhere or were changed. */
+export function decryptCollectionSettings<T = unknown>(collectionKey: Buffer, ref: CollectionRef, sealed: string): T {
+  const key = settingsKey(collectionKey)
+  try {
+    const json = unpad(open(key, fromB64(sealed), aadFor.settings(ref))).toString('utf8')
+    try {
+      return JSON.parse(json) as T
+    } catch {
+      throw new VaultCryptoError('format')
+    }
   } finally {
     wipe(key)
   }

@@ -40,13 +40,13 @@ Only Node's built-in `node:crypto` as shipped in Electron 44 (BoringSSL); no nat
 
 | Purpose | Primitive |
 |---|---|
-| Master password → key | scrypt, N = 2^17, r = 8, p = 1 (128 MiB, about 0.5 s), 16-byte salt, password normalized to Unicode NFC |
+| Master password → key | scrypt, N = 2^17 by default (2^18–2^20 by choice, section 5a), r = 8, p = 1 (128 MiB, about 0.5 s at 2^17), 16-byte salt, password normalized to Unicode NFC |
 | Key derivation | HKDF-SHA256, a distinct `info` string per purpose |
 | Encryption | AES-256-GCM, random 96-bit nonce per encryption |
 | Person keys, sharing | X25519 |
 | Fingerprints, file checks, member authorization | SHA-256, HMAC-SHA256 |
 
-scrypt parameters are stored per person and checked on use (N from 2^15 to 2^20, r = 8, p = 1, 16-byte salt), so a tampered database row can neither weaken unlocking nor make it hang. A test checks that the module uses no other algorithm.
+scrypt parameters are stored per person and checked on use (N from 2^15 to 2^20, r = 8, p = 1, 16-byte salt; new seals only 2^17 to 2^20), so a tampered database row can neither weaken unlocking nor make it hang. A test checks that the module uses no other algorithm.
 
 ## 5. Keys and formats
 
@@ -65,6 +65,32 @@ scrypt parameters are stored per person and checked on use (N from 2^15 to 2^20,
 **Files on items.** Each file has its own random 32-byte key. That key, the file name and type are sealed together with `HKDF(collectionKey, "BRV1 file|<file uid>")`, AAD `BRV1|file|<collection uid>|<item uid>|<file uid>|<key version>`. The content is stored as `"BRVFILE1"` followed by chunks of 1 MiB, each `length (4) ‖ envelope` with AAD `BRV1|chunk|<file uid>|<index>|last` or `…|more`: chunks can't be swapped between files, reordered, dropped or cut off at the end. Stored files are named by their uid. Decrypted copies are written only to a place the user picks in a save dialog; there is no preview and no temporary plain copy.
 
 **Encrypted export (`.brvault`).** scrypt (same parameters, new salt) over a file password that must pass the master-password strength rule, then `HKDF("BRV1 export key")`, AES-256-GCM with AAD `BRV1|export|brvault1`. A plain-text CSV export is only made after the master password is typed again.
+
+## 5a. Key files and key strength (in development, plan 35)
+
+These are in the published core and its tests; the app starts using them in the next version. Vaults without a key file are unchanged byte for byte (the 0.9.5 vectors still pass).
+
+**Key file.** A small text file made by the app (`.brkey`; other files are refused):
+
+```
+BrainsResult vault key file
+version: 1
+id: XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
+key: <32 random bytes, base64>
+check: <8 hex>
+```
+
+`id` = `HKDF(secret, "BRV1 keyfile id")`, first 15 bytes as Crockford base32 (public, used to recognize the file); `check` = first 4 bytes of `SHA-256("BRV1 keyfile check" ‖ secret)`, so a damaged file is caught before scrypt runs.
+
+**Combining.** With a key file, `wrapKey = HKDF(masterKey ‖ HKDF(secret, "BRV1 keyfile secret"), "BRV1 wrap key|keyfile")` and the private key's AAD becomes `BRV1|private|<installation id>|<user id>|keyfile`. The key settings (`kdf` JSON) list the factor and the file's `id`. **Fails closed:** removing the factor from the database makes the app derive a different key with a different AAD, so the private key does not open; an unknown factor kind is refused, never skipped. A file with another `id` is refused before scrypt runs and does not count as a wrong attempt (the `id` is public anyway). `localKey` does not depend on the key file.
+
+**Recovery code.** Still opens the private key without the key file (losing the file must not lose the vault). Using it removes the key file factor; the person can add a new one.
+
+**Quick unlock** keeps the opened private key, so on that computer it skips the key file while it lasts; adding a key file turns quick unlock off.
+
+**Key strength.** A person can choose N = 2^17 (Standard), 2^18, 2^19 or 2^20 (1 GiB of memory). Changing it re-seals the private key with a new salt.
+
+**Collection settings** (e.g. "check fingerprints before sharing"): sealed with `HKDF(collectionKey, "BRV1 settings")`, AAD `BRV1|settings|<collection uid>|<key version>`, so only members can read or change them; settings that can't be opened count as the strictest.
 
 ## 6. Sharing and removing people (team connections)
 
@@ -113,4 +139,5 @@ An internal review (December 2026) found and fixed two high-severity issues befo
 
 | Date | App version | Change |
 |---|---|---|
+| 2026-12-09 | next | Key files, key strength and sealed collection settings added to the core (section 5a, plan 35 step 36.2) |
 | 2026-12-08 | 0.9.5 | First public version (Vault Beta) |

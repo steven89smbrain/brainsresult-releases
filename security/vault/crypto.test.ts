@@ -1,4 +1,4 @@
-// Published for review from BrainsResult 0.9.5 (app commit 17a2b0e).
+// Published for review from BrainsResult 0.9.5 (app commit cf8985a).
 // Source of truth: src/main/services/vault/ in the (private) app repository. Do not edit here.
 // Vault cryptography (plan 33, step 34.2; 33a sections 4 and 13): fixed vectors
 // keep the format stable across versions, and every way of moving or changing
@@ -33,6 +33,17 @@ const VECTORS = {
   recovery: 'BRV-008J-4CT4-ANK7-F24S-NAXW-SQFE-ZY7J'
 }
 
+// Frozen 2026-12-09 (plan 35, step 36.2): key files and collection settings.
+const KEY_FILE_SECRET = hex('99'.repeat(32))
+const KEY_FILE_VECTORS = {
+  id: '8HFD-HNZN-F08H-J251-GCRR-P83Q',
+  text: 'BrainsResult vault key file\nversion: 1\nid: 8HFD-HNZN-F08H-J251-GCRR-P83Q\nkey: mZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZk=\ncheck: 5d76d3c8\n',
+  wrapKey: '49b56407e33539bebf49e7faab56cbec5c66ad01dced0c8a69ad6b63bf9ed7b7',
+  privateKey: 'AXd3d3d3d3d3d3d3dxe2b3voNM3bXZiybqrMYb1JJb+/sA5bZCMnbDTosDZF3pn0PJy7cDpzx1/a9uUGc33V+Wxx0IUdR2DSTqHp26w=',
+  settingsKey: '5615891d37943f60fb95c6f0a7c2a814010cbb48b0641d75c0ddf0a9e4930a77'
+}
+const WITH_FILE: v.KdfParams = { ...KDF, factors: [{ kind: 'keyfile', id: KEY_FILE_VECTORS.id }] }
+
 describe('fixed vectors', () => {
   it('derives the master key and its subkeys', async () => {
     const mk = await v.deriveMasterKey('correct horse battery staple', KDF)
@@ -64,6 +75,139 @@ describe('fixed vectors', () => {
     expect(v.nameKey(ck).toString('hex')).toBe(VECTORS.nameKey)
     expect(v.fileKey(ck, ITEM.itemUid).toString('hex')).toBe(VECTORS.fileKey)
     expect(v.formatRecoveryCode(hex('00112233445566778899aabbccddeeff'))).toBe(VECTORS.recovery)
+  })
+
+  it('keeps the key file format, the combined wrap key and its private key envelope stable (36.2)', async () => {
+    expect(v.keyFileId(KEY_FILE_SECRET)).toBe(KEY_FILE_VECTORS.id)
+    expect(v.formatKeyFile(KEY_FILE_SECRET)).toBe(KEY_FILE_VECTORS.text)
+    const mk = await v.deriveMasterKey('correct horse battery staple', KDF)
+    const { wrapKey, localKey } = v.masterSubkeys(mk, KEY_FILE_SECRET)
+    expect(wrapKey.toString('hex')).toBe(KEY_FILE_VECTORS.wrapKey)
+    // The local key doesn't depend on the key file; without one, the wrap key is the 0.9.5 one.
+    expect(localKey.toString('hex')).toBe(VECTORS.localKey)
+    expect(v.masterSubkeys(mk).wrapKey.toString('hex')).toBe(VECTORS.wrapKey)
+    expect((await v.deriveWrapKey('correct horse battery staple', KDF, null)).toString('hex')).toBe(VECTORS.wrapKey)
+    expect((await v.deriveWrapKey('correct horse battery staple', WITH_FILE, KEY_FILE_SECRET)).toString('hex')).toBe(KEY_FILE_VECTORS.wrapKey)
+    expect(v.aadFor.privateKey(OWNER)).toBe('BRV1|private|inst-1|7')
+    expect(v.aadFor.privateKey(OWNER, WITH_FILE.factors)).toBe('BRV1|private|inst-1|7|keyfile')
+    const alice = v.personKeysFromRaw(hex('11'.repeat(32)))
+    const env = v.sealWithNonce(wrapKey, alice.privateKey, v.aadFor.privateKey(OWNER, WITH_FILE.factors), hex('77'.repeat(12)))
+    expect(env.toString('base64')).toBe(KEY_FILE_VECTORS.privateKey)
+    expect(v.openPrivateKey(KEY_FILE_VECTORS.privateKey, wrapKey, OWNER, WITH_FILE.factors).equals(alice.privateKey)).toBe(true)
+    expect(v.settingsKey(ck).toString('hex')).toBe(KEY_FILE_VECTORS.settingsKey)
+  })
+})
+
+describe('key files (36.2)', () => {
+  it('makes, reads and forgives Windows line ends, a BOM and trailing spaces', () => {
+    const made = v.newKeyFile()
+    expect(made.secret).toHaveLength(32)
+    expect(made.id).toMatch(/^[0-9A-HJKMNP-TV-Z]{4}(-[0-9A-HJKMNP-TV-Z]{4}){5}$/)
+    expect(made.text).not.toContain(made.secret.toString('hex'))
+    const read = v.parseKeyFile(Buffer.from(made.text))
+    expect(read.secret.equals(made.secret)).toBe(true)
+    expect(read.id).toBe(made.id)
+    const notepad = '\uFEFF' + made.text.replace(/\n/g, '  \r\n') + '\r\n'
+    expect(v.parseKeyFile(notepad).id).toBe(made.id)
+    // A lower-case id or check (typed again by hand) still reads.
+    expect(v.parseKeyFile(KEY_FILE_VECTORS.text.replace(KEY_FILE_VECTORS.id, KEY_FILE_VECTORS.id.toLowerCase()).replace('5d76d3c8', '5D76D3C8')).id).toBe(KEY_FILE_VECTORS.id)
+  })
+
+  it('refuses other files, damaged ones and newer versions without showing key material', () => {
+    const reason = (content: string | Buffer): string => {
+      try {
+        v.parseKeyFile(content)
+        return 'read'
+      } catch (e) {
+        expect(e).toBeInstanceOf(v.KeyFileError)
+        expect((e as Error).message).not.toContain('mZmZ')
+        return (e as v.KeyFileError).reason
+      }
+    }
+    const good = KEY_FILE_VECTORS.text
+    expect(reason('')).toBe('not-key-file')
+    expect(reason(randomBytes(64))).toBe('not-key-file')
+    expect(reason(Buffer.alloc(v.KEY_FILE_MAX_BYTES + 1, 0x41))).toBe('not-key-file')
+    expect(reason(good.replace('version: 1', 'version: 2'))).toBe('newer')
+    expect(reason(good.replace('version: 1', 'version: x'))).toBe('damaged')
+    expect(reason(good.replace('check: 5d76d3c8', 'check: 5d76d3c9'))).toBe('damaged')
+    expect(reason(good.replace('mZmZmZmZ', 'mZmZmZmY'))).toBe('damaged')
+    expect(reason(good.replace(KEY_FILE_VECTORS.id, '8HFD-HNZN-F08H-J251-GCRR-P83R'))).toBe('damaged')
+    expect(reason(good.replace('key: mZmZ', 'key: AAAA'))).toBe('damaged')
+    expect(reason(good + 'extra: 1\n')).toBe('damaged')
+    expect(reason(good.split('\n').slice(0, 4).join('\n'))).toBe('damaged')
+    expect(reason(good.replace('id: ', 'id:'))).toBe('damaged')
+  })
+
+  it('needs the key file the settings name, and refuses others before running scrypt', async () => {
+    await expect(v.deriveWrapKey('correct horse battery staple', WITH_FILE, null)).rejects.toMatchObject({ reason: 'needed' })
+    const other = v.newKeyFile()
+    const started = Date.now()
+    await expect(v.deriveWrapKey('correct horse battery staple', WITH_FILE, other.secret)).rejects.toMatchObject({ reason: 'wrong' })
+    expect(Date.now() - started).toBeLessThan(100)
+    // A key file the settings don't ask for changes nothing.
+    expect((await v.deriveWrapKey('correct horse battery staple', KDF, other.secret)).toString('hex')).toBe(VECTORS.wrapKey)
+  })
+
+  it('fails closed: removing the factor from the settings, or using only the password, opens nothing', async () => {
+    const person = v.generatePersonKeys()
+    const file = v.newKeyFile()
+    const kdf = v.newKdfParams(17, [{ kind: 'keyfile', id: file.id }])
+    const wrapKey = await v.deriveWrapKey('a long master password', kdf, file.secret)
+    const sealed = v.sealPrivateKey(person.privateKey, wrapKey, OWNER, v.factorsOf(kdf))
+    expect(v.openPrivateKey(sealed, wrapKey, OWNER, v.factorsOf(kdf)).equals(person.privateKey)).toBe(true)
+    // Someone deletes `factors` from vault_keys.kdf: the app derives without the file.
+    const stripped = v.checkKdfParams({ ...kdf, factors: undefined })
+    const passwordOnly = await v.deriveWrapKey('a long master password', stripped, null)
+    expect(() => v.openPrivateKey(sealed, passwordOnly, OWNER, v.factorsOf(stripped))).toThrow(expect.objectContaining({ kind: 'auth' }))
+    // Even with the right wrap key, the envelope names its factor.
+    expect(() => v.openPrivateKey(sealed, wrapKey, OWNER)).toThrow(expect.objectContaining({ kind: 'auth' }))
+    // Right file, wrong password.
+    const wrongPassword = await v.deriveWrapKey('a wrong master password', kdf, file.secret)
+    expect(() => v.openPrivateKey(sealed, wrongPassword, OWNER, v.factorsOf(kdf))).toThrow(expect.objectContaining({ kind: 'auth' }))
+  })
+
+  it('reads factors strictly: unknown kinds and malformed ids are refused, never skipped', () => {
+    expect(v.checkKdfParams(WITH_FILE).factors).toEqual(WITH_FILE.factors)
+    expect(v.checkKdfParams({ ...KDF, factors: [] })).not.toHaveProperty('factors')
+    expect(v.checkKdfParams(KDF)).not.toHaveProperty('factors')
+    expect(() => v.checkKdfParams({ ...KDF, factors: [{ kind: 'hardware', id: 'x' }] })).toThrow(/newer version/)
+    for (const factors of [{}, 'keyfile', [null], [{ kind: 'keyfile' }], [{ kind: 'keyfile', id: 'short' }], [WITH_FILE.factors![0], WITH_FILE.factors![0]]]) {
+      expect(() => v.checkKdfParams({ ...KDF, factors })).toThrow(v.VaultCryptoError)
+    }
+    expect(() => v.aadFor.privateKey(OWNER, [{ kind: 'keyfile', id: 'bad' }])).toThrow(v.VaultCryptoError)
+  })
+})
+
+describe('key strength (36.2)', () => {
+  it('offers Standard to Maximum for new seals and still reads older settings', async () => {
+    expect(v.KDF_STRENGTHS).toEqual([17, 18, 19, 20])
+    for (const log2n of v.KDF_STRENGTHS) expect(v.newKdfParams(log2n)).toMatchObject({ alg: 'scrypt', log2n, r: 8, p: 1 })
+    for (const log2n of [15, 16, 21]) expect(() => v.newKdfParams(log2n)).toThrow(v.VaultCryptoError)
+    expect(v.checkKdfParams({ ...KDF, log2n: 15 }).log2n).toBe(15)
+    const strong = v.newKdfParams(18)
+    const person = v.generatePersonKeys()
+    const wrapKey = await v.deriveWrapKey('a long master password', strong, null)
+    const sealed = v.sealPrivateKey(person.privateKey, wrapKey, OWNER)
+    expect(v.openPrivateKey(sealed, await v.deriveWrapKey('a long master password', strong, null), OWNER).equals(person.privateKey)).toBe(true)
+    // A different strength is a different key.
+    expect((await v.deriveWrapKey('a long master password', { ...strong, log2n: 17 }, null)).equals(wrapKey)).toBe(false)
+  })
+
+  it('keeps export files free of factors', async () => {
+    await expect(v.deriveExportKey('export password', WITH_FILE)).rejects.toThrow(v.VaultCryptoError)
+  })
+})
+
+describe('collection settings (36.5)', () => {
+  it('round-trip and refuse another collection, key version or a change', () => {
+    const sealed = v.encryptCollectionSettings(ck, COLLECTION, { requireFingerprint: true })
+    expect(v.decryptCollectionSettings(ck, COLLECTION, sealed)).toEqual({ requireFingerprint: true })
+    expect(() => v.decryptCollectionSettings(ck, { ...COLLECTION, keyVersion: 2 }, sealed)).toThrow(v.VaultCryptoError)
+    expect(() => v.decryptCollectionSettings(ck, { ...COLLECTION, collectionUid: 'cc'.repeat(16) }, sealed)).toThrow(v.VaultCryptoError)
+    expect(() => v.decryptCollectionSettings(hex('23'.repeat(32)), COLLECTION, sealed)).toThrow(v.VaultCryptoError)
+    // Sealed with the name key, it doesn't open as settings (separate keys).
+    expect(() => v.decryptCollectionSettings(ck, COLLECTION, v.encryptName(ck, COLLECTION, 'x'))).toThrow(v.VaultCryptoError)
   })
 })
 
