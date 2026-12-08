@@ -38,6 +38,7 @@ Pada kantor yang memakai server database bersama, perbarui semua komputer ke ver
 | Workspace di komputer ini | 2 aktif | Tanpa batas |
 | Server database kantor (MySQL) | Hanya bisa dilihat | ✅ sesuai jumlah pengguna di lisensi |
 | Fitur tim (akses per orang, peran Viewer, kunci edit, komentar, penanggung jawab) | — | ✅ (lisensi Team) |
+| Vault, brankas rahasia (Beta) | 25 item per workspace | Tanpa batas + file (Pro); koleksi bersama (Team) |
 
 Butuh lisensi beta untuk mencoba server kantor atau fitur tim? [Buat issue](../../issues/new/choose) dengan judul *Lisensi beta*, sebutkan **installation id** (Manage workspaces → License → *Copy installation id*) atau **device id**. Jangan cantumkan data pribadi lain.
 
@@ -48,7 +49,7 @@ Butuh lisensi beta untuk mencoba server kantor atau fitur tim? [Buat issue](../.
 | Panduan | [brainsresult.com/panduan](https://brainsresult.com/panduan/) |
 | Pertanyaan & diskusi | [Issues](../../issues) |
 | Laporan masalah (bug) | [Buat issue](../../issues/new/choose) — **jangan** cantumkan data pribadi, data keuangan, password atau kunci lisensi |
-| Celah keamanan | Lihat [SECURITY.md](SECURITY.md) — laporkan secara privat |
+| Celah keamanan | Lihat [SECURITY.md](SECURITY.md) — laporkan secara privat. Rancangan keamanan Vault untuk ditinjau: [security/vault](security/vault/README.md) |
 
 ## Lisensi
 
