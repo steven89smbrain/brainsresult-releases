@@ -88,6 +88,8 @@ check: <8 hex>
 
 **Quick unlock** keeps the opened private key, so on that computer it skips the key file while it lasts; adding a key file turns quick unlock off.
 
+**Handling the file.** The app reads a key file only in its main process, from a file the person picks in a Windows dialog; the window gets a short-lived token, the file's `id` and its name, never the key. While the vault is open the key file's secret stays in memory next to the private key (wiped on lock), so asking for the master password again and saving a copy work. Optionally the app remembers *where* the file is on this computer (the path, never the contents). A new key file is written, read back and checked before the vault starts needing it.
+
 **Key strength.** A person can choose N = 2^17 (Standard), 2^18, 2^19 or 2^20 (1 GiB of memory). Changing it re-seals the private key with a new salt.
 
 **Collection settings** (e.g. "check fingerprints before sharing"): sealed with `HKDF(collectionKey, "BRV1 settings")`, AAD `BRV1|settings|<collection uid>|<key version>`, so only members can read or change them; settings that can't be opened count as the strictest.
