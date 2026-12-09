@@ -12,3 +12,6 @@ beta*.yml
 .env*
 *.pem
 *.key
+
+# Test caches of security/vault (vitest)
+node_modules/
