@@ -56,7 +56,7 @@ Lewat konsol droplet, `sudo brainsresult-server <perintah>`:
 Bila tidak bisa memakai aplikasi: di konsol server baru, jalankan baris dari rilis server terbaru (halaman [Releases](https://github.com/steven89smbrain/brainsresult-releases/releases), rilis *Server x.y.z*). Baris ini memeriksa sidik jari installer sebelum menjalankannya, dan installer memeriksa tanda tangan paketnya:
 
 ```
-curl -fsSLo br.sh https://github.com/steven89smbrain/brainsresult-releases/releases/download/server-v0.9.1/install.sh && echo "4b30fd539dedb58a4561322705f53a0cc7cbbd90770b399136fd623832f56be3  br.sh" | sha256sum -c - && sudo bash br.sh
+curl -fsSLo br.sh https://github.com/steven89smbrain/brainsresult-releases/releases/download/server-v0.9.2/install.sh && echo "8a57e0dcb6d8d99c5bc382b1abbf2e653bc8094f15f607afa90c9139a92d09a8  br.sh" | sha256sum -c - && sudo bash br.sh
 ```
 
 Di akhir, installer mencetak **kode setup** (`brs1-…`). Di BrainsResult: *Connect to a database server* → **With a code** → tempel kode itu. Kunci backup: `sudo brainsresult-server backup-key`, simpan, lalu `sudo brainsresult-server backup-key --saved`.
