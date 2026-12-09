@@ -1,7 +1,7 @@
-// Published for review from BrainsResult 0.9.6 (app commit b1d3b41).
+// Published for review from BrainsResult 0.9.6 (app commit 2a8864a).
 // Source of truth: src/main/services/vault/ in the (private) app repository. Do not edit here.
 // Cryptographic core of the secret vault (plan 33, step 34.2; design in
-// BrainsResult-Project/Planning/33a-Rancangan-Teknis-Brankas.md, section 4).
+// BrainsResult-Project/Completed/33a-Rancangan-Teknis-Brankas.md, section 4).
 // Only primitives that Electron 44 (BoringSSL) provides are used: scrypt,
 // HKDF-SHA256, AES-256-GCM, X25519 and SHA-256. Argon2 and ChaCha20 are not
 // available there (33a section 2); `VAULT_ALGORITHMS` lists what is used and a
