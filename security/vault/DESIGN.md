@@ -111,6 +111,14 @@ An administrator could replace a colleague's public key in the database before s
 
 **Known limit:** without comparing fingerprints, a person whose key was swapped *before* this computer ever saw it can be impersonated.
 
+**Required fingerprint check** (team connections, in development, plan 35): a shared collection can require that new members are added only after their fingerprint was compared and marked as checked on the sharing computer (the check is remembered with the key it was made for; a changed key is unchecked again). The setting is stored in the collection's sealed settings (section 5a), so only members can turn it off; settings that can't be opened count as required, and removing someone re-seals them with the new collection key. The team rules (section 7a) can require it for every shared collection. People who were members before it was turned on stay, marked as unchecked. This closes the first-use gap above for new members, as long as people actually compare.
+
+## 7a. Team rules (in development, plan 35)
+
+Administrators of a server connection can set the least protection every vault on it must have, stored in the connection's database (`app_meta.vault_policy`): the longest idle time before locking, locking when minimized, quick unlock forbidden, the plain-text export forbidden, a lowest key strength (a weaker vault is re-sealed at that strength when its owner next unlocks with the master password), a required key file (the vault opens, but only the step to add a key file is available until one is added; nobody is locked out of their own vault), and a required fingerprint check. Each computer applies the stricter of its own settings and the rules. Making a rule stricter needs a Team license; loosening never does. Everyone on the connection is notified when the rules change, without details.
+
+**These rules are enforced by the app, not by cryptography.** Anyone who can write the connection's database can change or remove them (the same as roles and the access log), and a rule that can't be read counts as no rule. They protect against careless use, not against the database's administrator.
+
 ## 8. Memory, locking and the clipboard
 
 - One vault is open at a time. Keys are kept in `Buffer`s and overwritten with zeros when the vault locks. JavaScript strings (decrypted JSON during one call) can't be wiped reliably; this is a known limit.
@@ -127,7 +135,7 @@ Backups copy the Vault's tables and files as they are (ciphertext). To let a vau
 ## 10. Known limits (summary)
 
 1. Trust on first use (section 7).
-2. Roles and the access log are enforced by the app, not by cryptography. A member with database access already holds the collection key, so they can raise their own role or edit the log; contents they don't hold a key for stay safe.
+2. Roles, the access log and the team rules (section 7a) are enforced by the app, not by cryptography. A member with database access already holds the collection key, so they can raise their own role or edit the log; contents they don't hold a key for stay safe.
 3. Anyone who can write the database can delete data or restore old rows (availability, rollback).
 4. Malware on the computer while the vault is open.
 5. Metadata (section 1) is visible to whoever can read the database.
@@ -142,6 +150,7 @@ An internal review (December 2026) found and fixed two high-severity issues befo
 
 | Date | App version | Change |
 |---|---|---|
+| 2026-12-09 | next | Required fingerprint check per shared collection and team rules (sections 7, 7a, 10; step 36.5) |
 | 2026-12-09 | next | Per-item *ask again* / *no copy* flags, key strength in the app, faster locking (sections 5a, 8; step 36.4) |
 | 2026-12-09 | next | Key files, key strength and sealed collection settings added to the core (section 5a, plan 35 step 36.2) |
 | 2026-12-08 | 0.9.5 | First public version (Vault Beta) |
