@@ -46,8 +46,10 @@ In the droplet's console, `sudo brainsresult-server <command>`:
 | `status` | Health of the server: services, disk, certificate, last backup |
 | `allow <ip>` | Only that address (e.g. the office IP) may connect; `allow --any` opens it again. Use it only if the office has a **fixed IP**: with an internet connection whose IP changes (most home and mobile connections), leave it open. The server stays safe without it (encrypted connections, a database account per computer, fail2ban) |
 | `backup` | Makes a backup now |
-| `restore <file>` | Restores a backup (asks for the backup key) |
+| `restore <file>` | Restores a backup (asks for the backup key). On a new server, the administrator then uses a setup code and signs in with their existing account; everyone else gets a new *Invite code* |
 | `code` | A new setup code for the first administrator (24 hours, once) |
+| `update` | Installs the newest server version (signature checked, backup made first). Since Server 0.9.2 |
+| `harden-ssh` | SSH accepts keys only, no passwords; `harden-ssh --undo` turns it back. Run it only once your SSH key is in place. Since Server 0.9.2 |
 
 ## Installing from the command line (fallback)
 

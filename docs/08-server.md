@@ -46,8 +46,10 @@ Lewat konsol droplet, `sudo brainsresult-server <perintah>`:
 | `status` | Kesehatan server: layanan, disk, sertifikat, backup terakhir |
 | `allow <ip>` | Hanya alamat itu (mis. IP kantor) yang boleh tersambung; `allow --any` membuka lagi. Pakai hanya bila kantor punya **IP tetap**: dengan internet yang IP-nya berganti (kebanyakan internet rumah dan HP), biarkan terbuka. Server tetap aman tanpanya (koneksi terenkripsi, akun database per komputer, fail2ban) |
 | `backup` | Membuat backup sekarang |
-| `restore <file>` | Memulihkan backup (meminta kunci backup) |
+| `restore <file>` | Memulihkan backup (meminta kunci backup). Di server baru: administrator lalu memakai kode setup dan masuk dengan akun lamanya; orang lain mendapat *Invite code* baru |
 | `code` | Kode setup baru untuk administrator pertama (24 jam, sekali pakai) |
+| `update` | Memasang versi server terbaru (tanda tangan diperiksa, backup dibuat dulu). Sejak Server 0.9.2 |
+| `harden-ssh` | SSH hanya menerima kunci, bukan password; `harden-ssh --undo` mengembalikan. Jalankan hanya setelah kunci SSH Anda terpasang. Sejak Server 0.9.2 |
 
 ## Memasang lewat baris perintah (cadangan)
 
