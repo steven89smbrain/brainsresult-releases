@@ -13,6 +13,6 @@ Panduan singkat untuk versi beta. Tampilan aplikasi masih dalam Bahasa Inggris; 
 | [7. Pertanyaan umum](07-faq.md) | SmartScreen, lupa password, data di mana, melaporkan masalah |
 | [8. Server sendiri di VPS](08-server.md) ([English](08-server.en.md)) | Memasang server BrainsResult dari aplikasi, mengundang orang, keamanan, perintah server |
 | [9. Vault (Beta)](09-brankas.md) | Brankas rahasia terenkripsi: master password, item, kunci otomatis, berbagi dengan tim, impor / ekspor |
-| [10. Business (segera)](10-business.md) | Penawaran, faktur, pembayaran, pembelian, stok, bahan per produk (resep / formula), laporan keuangan, tutup buku |
+| [10. Business (Beta)](10-business.md) | Penawaran, faktur, pembayaran, pembelian, stok, bahan per produk (resep / formula), laporan keuangan, tutup buku |
 
 Ada yang kurang jelas? [Buat issue](https://github.com/steven89smbrain/brainsresult-releases/issues/new/choose).

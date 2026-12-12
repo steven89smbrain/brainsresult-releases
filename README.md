@@ -39,6 +39,7 @@ Pada kantor yang memakai server database bersama, perbarui semua komputer ke ver
 | Server database kantor (MySQL) | Hanya bisa dilihat | ✅ sesuai jumlah pengguna di lisensi |
 | Fitur tim (akses per orang, peran Viewer, kunci edit, komentar, penanggung jawab) | — | ✅ (lisensi Team) |
 | Vault, brankas rahasia (Beta) | 25 item per workspace | Tanpa batas + file (Pro); koleksi bersama (Team) |
+| Business, pembukuan usaha (Beta) | Tanpa batas | + logo & templat, faktur berulang, bahan per produk, cabang kedua, CSV (Pro); peran & persetujuan (Team) |
 
 Butuh lisensi beta untuk mencoba server kantor atau fitur tim? [Buat issue](../../issues/new/choose) dengan judul *Lisensi beta*, sebutkan **installation id** (Manage workspaces → License → *Copy installation id*) atau **device id**. Jangan cantumkan data pribadi lain.
 

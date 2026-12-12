@@ -1,6 +1,6 @@
 # 10. Business
 
-> **Segera hadir.** Business sedang diuji dan belum ada di installer. Panduan ini sudah disiapkan untuk versi yang memuatnya.
+> **Beta** sejak versi 0.9.7. Laporkan bila ada angka atau jurnal yang terasa salah: [buat issue](https://github.com/steven89smbrain/brainsresult-releases/issues/new/choose).
 
 Business adalah pembukuan untuk usaha jasa, dagang, dan produksi: penawaran, faktur, pembayaran, pembelian, stok, dan laporan keuangan. Anda cukup mencatat **kejadian usaha**; jurnal akuntansinya (debit / kredit) dibuat otomatis.
 
