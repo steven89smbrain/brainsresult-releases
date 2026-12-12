@@ -1,10 +1,10 @@
-# 10. Sales
+# 10. Business
 
-> **Segera hadir.** Sales sedang diuji dan belum ada di installer. Panduan ini sudah disiapkan untuk versi yang memuatnya.
+> **Segera hadir.** Business sedang diuji dan belum ada di installer. Panduan ini sudah disiapkan untuk versi yang memuatnya.
 
-Sales adalah pembukuan untuk usaha jasa dan dagang: penawaran, faktur, pembayaran, pembelian, stok, dan laporan keuangan. Anda cukup mencatat **kejadian usaha**; jurnal akuntansinya (debit / kredit) dibuat otomatis.
+Business adalah pembukuan untuk usaha jasa, dagang, dan produksi: penawaran, faktur, pembayaran, pembelian, stok, dan laporan keuangan. Anda cukup mencatat **kejadian usaha**; jurnal akuntansinya (debit / kredit) dibuat otomatis.
 
-Sales cocok untuk usaha **non-PKP** (tanpa PPN) dengan satu mata uang, yaitu mata uang dasar Finance.
+Business cocok untuk usaha **non-PKP** (tanpa PPN) dengan satu mata uang, yaitu mata uang dasar Finance.
 
 ## Gambaran singkat
 
@@ -21,7 +21,7 @@ Menu *Accounting* (Journal, Accounts, Periods) jarang dipakai: untuk saldo awal,
 
 ## Hari pertama: persiapan sekali saja
 
-1. Rail kiri → **Sales** → *Settings*.
+1. Rail kiri → **Business** → *Settings*.
    - *Your business*: nama, alamat, dan kontak yang dicetak di faktur.
    - *Tax withheld by customers*: bila pelanggan Anda memotong pajak, *+ Add a kind*, misalnya `PPh 23` dengan `2` %. Klik *Save*.
 2. *Products & services*: daftarkan yang Anda jual.
@@ -77,13 +77,15 @@ Faktur yang lewat jatuh tempo muncul di *Home* (umur piutang) dan sebagai notifi
 - **Biaya** (*Expenses*): pengeluaran yang langsung dibayar dari kas / bank, seperti listrik, sewa, atau bensin. Klik *Record expense*.
 - **Bayar pemasok** (*Supplier payments* → *Pay supplier*): melunasi satu atau beberapa tagihan. Bila Anda memotong PPh dari pemasok, isi di *Tax we withhold*.
 
-## Warung dan restoran: takaran porsi *(Pro)*
+## Produk dari bahan: resep, formula *(Pro)*
 
-- Di *Products & services*, menu (jenis *Service*) bisa diberi **Recipe**: bahan apa saja dan berapa banyak per porsi, mis. *Ayam* 1 potong + *Beras* 0,15 kg.
-- Setiap porsi yang terjual memotong stok bahan secara otomatis. Stok bahan boleh minus; tagihan berikutnya akan meluruskannya.
-- *Reports* → **Food cost**: biaya bahan dibanding penjualan per kelompok menu, dengan tanda *Too high* bila melewati batas di *Settings* → *Food cost limits*.
-- *Reports* → **Ingredient usage**: berapa bahan yang dibeli, terpakai, dan seharusnya tersisa. Bandingkan dengan hitungan fisik.
-- **Cabang** *(Pro)*: tambahkan di *Settings* → *Branches*. Penjualan, laba rugi, dan food cost lalu bisa dilihat per cabang.
+Untuk usaha yang menjual hasil olahan: warung dan restoran (resep), apotek racikan, usaha kimia atau pabrik (formula).
+
+- Di *Products & services*, produk jenis *Service* bisa diberi **Materials**: bahan apa saja dan berapa banyak per satuan jual. Contoh menu *Nasi ayam goreng*: *Ayam* 1 potong + *Beras* 0,15 kg.
+- Setiap satuan yang terjual memotong stok bahan secara otomatis. Stok bahan boleh minus; tagihan berikutnya akan meluruskannya.
+- *Reports* → **Material cost**: biaya bahan dibanding penjualan per akun pendapatan (di dunia kuliner disebut *food cost*), dengan tanda *Too high* bila melewati batas di *Settings* → *Material cost limits*.
+- *Reports* → **Material usage**: berapa bahan yang dibeli, terpakai, dan seharusnya tersisa. Bandingkan dengan hitungan fisik.
+- **Cabang** *(Pro)*: tambahkan di *Settings* → *Branches*. Penjualan, laba rugi, dan biaya bahan lalu bisa dilihat per cabang.
 
 ## Akhir bulan
 
@@ -112,7 +114,7 @@ Faktur yang lewat jatuh tempo muncul di *Home* (umur piutang) dan sebagai notifi
 
 Pada workspace di server (lihat [Dipakai bersama di kantor](06-kantor.md)):
 
-- **Peran**: setiap orang bisa diberi peran Sales di *Roles & approvals*, mis. *Sales* (membuat faktur), *Billing* (mencatat pembayaran), atau *Accountant*. Peran bisa dibatasi ke cabang tertentu. Anggota **tanpa peran hanya bisa melihat**.
+- **Peran**: setiap orang bisa diberi peran Business di *Roles & approvals*, mis. *Sales* (membuat faktur), *Billing* (mencatat pembayaran), atau *Accountant*. Peran bisa dibatasi ke cabang tertentu. Anggota **tanpa peran hanya bisa melihat**.
 - **Batas diskon** per peran berlaku untuk faktur dan penawaran.
 - **Persetujuan**: diskon besar, void, dan penghapusan piutang bisa diatur agar menunggu persetujuan (*Approvals*).
 - **Audit log** mencatat siapa mengubah apa.
@@ -123,7 +125,7 @@ Pada workspace di server (lihat [Dipakai bersama di kantor](06-kantor.md)):
 |---|---|---|
 | Penawaran, faktur, nota kredit, pembayaran, pembelian, stok, jurnal, tutup buku, laporan | ✅ tanpa batas | ✅ |
 | Logo dan templat dokumen sendiri, faktur berulang | — | ✅ |
-| Takaran porsi, Food cost, Ingredient usage, cabang kedua | — | ✅ |
+| Bahan per produk (resep / formula), Material cost, Material usage, cabang kedua | — | ✅ |
 | Ekspor laporan ke CSV / Excel | — | ✅ |
 | Peran, persetujuan, audit log | — | Team |
 
