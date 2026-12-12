@@ -51,6 +51,12 @@ Menu *Accounting* (Journal, Accounts, Periods) jarang dipakai: untuk saldo awal,
    - Di faktur klik *New credit note for this customer*, isi jumlahnya, lalu *Issue…*.
    - Terapkan nota kredit itu ke faktur yang masih terbuka dengan *Apply*.
 
+**Uang muka (DP)**: uang yang dibayar pelanggan sebelum ada faktur, atau kelebihan bayar.
+- Terima DP: di halaman pelanggan (bagian *Advances*) atau di penawaran klik *Receive advance…*, isi *Kept as advance*.
+- Pelanggan bayar lebih dari fakturnya: di *Record payment* isi sisanya di *Kept as advance*.
+- Pakai DP untuk faktur: di faktur yang sudah terbit klik *Apply advance…*. Faktur PDF menulis *Less advance received* (*Dikurangi uang muka*).
+- DP batal: di halaman pelanggan klik *Refund…*, pilih akun yang dipakai untuk mengembalikan.
+
 Faktur yang lewat jatuh tempo muncul di *Home* (umur piutang) dan sebagai notifikasi.
 
 **Catat waktu kerja** (jasa per jam): *Time* mencatat jam kerja per pelanggan. Waktu yang belum ditagih bisa dimasukkan ke faktur.
@@ -76,6 +82,7 @@ Faktur yang lewat jatuh tempo muncul di *Home* (umur piutang) dan sebagai notifi
 - **Tagihan** (*Bills*): pembelian dari pemasok yang dibayar nanti, sehingga menjadi utang.
 - **Biaya** (*Expenses*): pengeluaran yang langsung dibayar dari kas / bank, seperti listrik, sewa, atau bensin. Klik *Record expense*.
 - **Bayar pemasok** (*Supplier payments* → *Pay supplier*): melunasi satu atau beberapa tagihan. Bila Anda memotong PPh dari pemasok, isi di *Tax we withhold*.
+- **DP ke pemasok**: di halaman pemasok klik *Pay ahead…* (atau isi *Paid ahead* di *Pay supplier*). Pakai di tagihan dengan *Apply advance…*; bila pemasok mengembalikannya, klik *Returned…*.
 
 ## Produk dari bahan: resep, formula *(Pro)*
 
@@ -139,6 +146,7 @@ Bila lisensi berakhir, semua yang sudah dibuat tetap ada dan tetap berjalan. Yan
 | Utang (*payable*) | Uang yang belum Anda bayar ke pemasok |
 | HPP (*cost of goods sold*) | Harga pokok barang yang terjual |
 | Nota kredit (*credit note*) | Pengurang faktur yang sudah terbit |
+| Uang muka (*advance*, DP) | Uang yang dibayar sebelum ada faktur / tagihan; dipakai kemudian atau dikembalikan |
 | *Void* | Membatalkan dokumen terbit; jurnalnya dibalik, nomornya tetap tercatat |
 | Tutup buku (*close period*) | Mengunci bulan yang sudah selesai |
 | Saldo awal (*opening balance*) | Posisi uang, piutang, utang, dan stok saat mulai memakai BrainsResult |
