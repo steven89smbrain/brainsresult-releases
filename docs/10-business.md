@@ -14,7 +14,7 @@ Business cocok untuk usaha **non-PKP** (tanpa PPN) dengan satu mata uang, yaitu 
 | Pekerjaan selesai / barang dikirim | *Invoices* → *New invoice* → *Issue…* | Piutang, pendapatan, stok keluar, HPP |
 | Pelanggan membayar | Buka faktur → *Record payment…* | Kas / bank, PPh yang dipotong pelanggan, piutang berkurang |
 | Anda membeli barang dari pemasok | *Purchases* → *Bills* → *New bill* | Stok masuk, utang ke pemasok |
-| Anda membayar biaya (listrik, sewa) | *Purchases* → *Expenses* → *New expense* | Biaya, kas / bank keluar |
+| Anda membayar biaya (listrik, sewa) | *Purchases* → *Bills* → tab *Expenses* → *New expense* | Biaya, kas / bank keluar |
 | Anda membayar pemasok | *Purchases* → *Supplier payments* → *Pay supplier* | Utang berkurang, kas / bank keluar |
 
 Menu *Accounting* (Journal, Accounts, Periods) jarang dipakai: untuk saldo awal, koreksi, dan tutup buku.
@@ -73,7 +73,7 @@ Faktur yang lewat jatuh tempo muncul di *Home* (umur piutang) dan sebagai notifi
   - Di *Products & services*, ubah barangnya dan isi *Bought in* `ekor` = `4` potong.
   - Tagihan lalu bisa diisi per ekor.
 - **Stok opname**:
-  - *Inventory* → *Stock* → *Count stock…*, lalu isi jumlah hasil hitungan.
+  - *Products & services* → tab *Stock* → *Count stock…*, lalu isi jumlah hasil hitungan.
   - Selisihnya dicatat sebagai *Stock differences*.
   - Barang rusak atau hilang dicatat lewat *Adjust stock…*.
 
@@ -114,14 +114,14 @@ Untuk usaha yang menjual hasil olahan: warung dan restoran (resep), apotek racik
 
 ## Faktur berulang dan tampilan dokumen *(Pro)*
 
-- *Recurring* → *New recurring invoice*: faktur bulanan atau tahunan (mis. retainer, sewa) dibuat otomatis, sebagai draf atau langsung terbit.
-- *Templates*: warna, huruf, ukuran kertas, kolom, syarat pembayaran, rekening tujuan, dan tanda tangan. Logo usaha diatur di *Settings*.
+- *Invoices* → tab *Recurring* → *New recurring invoice*: faktur bulanan atau tahunan (mis. retainer, sewa) dibuat otomatis, sebagai draf atau langsung terbit.
+- *Settings* → tab *Templates*: warna, huruf, ukuran kertas, kolom, syarat pembayaran, rekening tujuan, dan tanda tangan. Logo usaha diatur di *Settings*.
 
 ## Bekerja dalam tim *(Team)*
 
 Pada workspace di server (lihat [Dipakai bersama di kantor](06-kantor.md)):
 
-- **Peran**: setiap orang bisa diberi peran Business di *Roles & approvals*, mis. *Sales* (membuat faktur), *Billing* (mencatat pembayaran), atau *Accountant*. Peran bisa dibatasi ke cabang tertentu. Anggota **tanpa peran hanya bisa melihat**.
+- **Peran**: setiap orang bisa diberi peran Business di *Settings* → tab *Roles*, mis. *Sales* (membuat faktur), *Billing* (mencatat pembayaran), atau *Accountant*. Peran bisa dibatasi ke cabang tertentu. Anggota **tanpa peran hanya bisa melihat**.
 - **Batas diskon** per peran berlaku untuk faktur dan penawaran.
 - **Persetujuan**: diskon besar, void, dan penghapusan piutang bisa diatur agar menunggu persetujuan (*Approvals*).
 - **Audit log** mencatat siapa mengubah apa.
