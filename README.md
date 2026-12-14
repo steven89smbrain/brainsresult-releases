@@ -2,7 +2,7 @@
 
 Aplikasi desktop untuk **tugas, catatan, file dan keuangan** dalam satu tempat — untuk pribadi maupun tim kantor (dengan server database bersama).
 
-> **Versi beta (0.9.x).** Gratis untuk dicoba. Fitur dan edisi masih bisa berubah sebelum versi 1.0; data Anda tetap aman di komputer atau server Anda sendiri. Kami sangat berterima kasih atas laporan masalah dan saran.
+> **Versi 1.0.** Edisi Free gratis tanpa batas waktu; Pro dan Team dibeli di [brainsresult.com/harga](https://brainsresult.com/harga/). Data Anda tetap di komputer atau server Anda sendiri.
 
 📖 **[Panduan pengguna](https://brainsresult.com/panduan/)** di brainsresult.com (sumbernya folder [docs/](docs/README.md) di repo ini)
 
@@ -30,18 +30,18 @@ BrainsResult memeriksa versi baru secara otomatis, mengunduhnya di belakang laya
 
 Pada kantor yang memakai server database bersama, perbarui semua komputer ke versi yang sama.
 
-## Edisi selama beta
+## Edisi
 
-| | Tanpa lisensi (Free) | Dengan lisensi beta |
-|---|---|---|
-| Tasks, Notes, Attachments, Finance, backup | ✅ | ✅ |
-| Workspace di komputer ini | 2 aktif | Tanpa batas |
-| Server database kantor (MySQL) | Hanya bisa dilihat | ✅ sesuai jumlah pengguna di lisensi |
-| Fitur tim (akses per orang, peran Viewer, kunci edit, komentar, penanggung jawab) | — | ✅ (lisensi Team) |
-| Vault, brankas rahasia (Beta) | 25 item per workspace | Tanpa batas + file (Pro); koleksi bersama (Team) |
-| Business, pembukuan usaha (Beta) | Tanpa batas | + logo & templat, faktur berulang, bahan per produk, cabang kedua, CSV (Pro); peran & persetujuan (Team) |
+| | Free | Pro | Team |
+|---|---|---|---|
+| Tasks, Notes, Attachments, Finance, backup | ✅ | ✅ | ✅ |
+| Workspace di komputer ini | 2 aktif | Tanpa batas | Tanpa batas |
+| Server database kantor (MySQL) | Hanya bisa dilihat | 1 koneksi, 2 pengguna | 2 koneksi, 5 pengguna (bisa ditambah) |
+| Fitur tim (akses per orang, peran Viewer, kunci edit, komentar, penanggung jawab) | — | — | ✅ |
+| Vault, brankas rahasia (Beta) | 25 item per workspace | Tanpa batas + file | + koleksi bersama |
+| Business, pembukuan usaha (Beta) | Tanpa batas | + logo & templat, faktur berulang, bahan per produk, cabang kedua, CSV | + peran & persetujuan |
 
-Butuh lisensi beta untuk mencoba server kantor atau fitur tim? [Buat issue](../../issues/new/choose) dengan judul *Lisensi beta*, sebutkan **installation id** (Manage workspaces → License → *Copy installation id*) atau **device id**. Jangan cantumkan data pribadi lain.
+Harga dan cara beli: [brainsresult.com/harga](https://brainsresult.com/harga/). Team bisa dicoba 14 hari dari aplikasi (Manage workspaces → License → *Start 14-day trial*). Lisensi beta yang sudah diberikan tetap berlaku sampai tanggalnya.
 
 ## Bantuan
 

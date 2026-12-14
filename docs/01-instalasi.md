@@ -3,7 +3,7 @@
 ## Memasang
 
 1. Unduh `brainsresult-<versi>-setup.exe` dari halaman [Releases](https://github.com/steven89smbrain/brainsresult-releases/releases/latest).
-2. Jalankan. Bila muncul **"Windows protected your PC"** (SmartScreen), klik *More info* → *Run anyway*. Peringatan ini muncul karena installer beta belum ditandatangani.
+2. Jalankan. Bila muncul **"Windows protected your PC"** (SmartScreen), klik *More info* → *Run anyway*. Peringatan ini muncul karena installer belum ditandatangani sertifikat.
 3. Baca dan setujui perjanjian lisensi, pilih folder instalasi, selesai. Shortcut dibuat di Desktop dan Start menu.
 
 Sistem: Windows 10 / 11 64-bit, ± 500 MB ruang disk.

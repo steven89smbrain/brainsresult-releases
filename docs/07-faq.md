@@ -1,7 +1,7 @@
 # 7. Pertanyaan umum
 
 **Windows bilang "Windows protected your PC".**
-Installer beta belum ditandatangani. Klik *More info* → *Run anyway*. Unduh hanya dari halaman [Releases](https://github.com/steven89smbrain/brainsresult-releases/releases) resmi.
+Installer belum ditandatangani sertifikat. Klik *More info* → *Run anyway*. Unduh hanya dari halaman [Releases](https://github.com/steven89smbrain/brainsresult-releases/releases) resmi.
 
 **Apakah data saya dikirim ke internet?**
 Tidak. Data ada di komputer atau server Anda sendiri. Lihat [PRIVACY.md](../PRIVACY.md).
@@ -13,7 +13,7 @@ Administrator bisa mereset password pengguna lain (*Manage workspaces* → *User
 Administrator mengatur berapa lama login berlaku dan keluar otomatis saat tidak dipakai (*Sign-in security*). Layar login menyebut alasannya.
 
 **Workspace ketiga tidak bisa dibuat.**
-Edisi Free menyimpan 2 workspace aktif di komputer ini. Arsipkan satu, atau minta lisensi beta.
+Edisi Free menyimpan 2 workspace aktif di komputer ini. Arsipkan satu, atau pakai Pro (*Manage workspaces* → *License* → *Buy Pro…*).
 
 **Data dari server tidak berubah.**
 Tekan `F5` (atau klik kanan → *Refresh data*).

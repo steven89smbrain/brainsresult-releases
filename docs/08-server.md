@@ -8,7 +8,7 @@ Server BrainsResult sendiri untuk tim Anda, di VPS yang Anda sewa (mis. DigitalO
 
 - VPS baru dan kosong: **Ubuntu 26.04 LTS** (atau lebih baru), x86-64, memori **1 GB** atau lebih (± US$6 / bulan di DigitalOcean). Cukup untuk sekitar 10 orang.
 - BrainsResult di Windows (versi terbaru).
-- **Lisensi Team** untuk dipakai bersama. Selama beta: lihat [Lisensi beta](06-kantor.md#lisensi-beta).
+- **Lisensi Team** untuk dipakai bersama (bisa dicoba 14 hari): lihat [Lisensi untuk server](06-kantor.md#lisensi-untuk-server).
 
 ## Memasang dari aplikasi (± 15 menit)
 
